@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>허준영 | AI 활용 강사 포트폴리오</title>
+<meta name="description" content="AI를 올바르게 활용하는 방법을 가르치는 신입 강사 허준영의 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f8fb; --surface:#ffffff; --text:#1b1f2a; --muted:#5b6475;
+    --line:#e3e7ef; --accent:#4f46e5; --accent-2:#0ea5a4; --accent-soft:#eef0ff;
+    --radius:16px; --shadow:0 6px 24px rgba(20,24,40,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1218; --surface:#171b24; --text:#e8ebf2; --muted:#9aa3b5;
+      --line:#262c39; --accent:#8b85ff; --accent-2:#2dd4bf; --accent-soft:#1f2240;
+      --shadow:0 6px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1218; --surface:#171b24; --text:#e8ebf2; --muted:#9aa3b5;
+    --line:#262c39; --accent:#8b85ff; --accent-2:#2dd4bf; --accent-soft:#1f2240;
+    --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:900;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .menu{display:flex;gap:22px;font-size:.92rem;color:var(--muted)}
+  .menu a:hover{color:var(--accent)}
+  #themeBtn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+  @media (max-width:760px){.menu{display:none}}
+
+  /* HERO */
+  header{padding:88px 0 64px}
+  .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.25;font-weight:900;letter-spacing:-.03em}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin-top:18px;font-size:1.08rem;color:var(--muted);max-width:640px}
+  .cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{padding:12px 22px;border-radius:12px;font-weight:700;font-size:.95rem;border:1px solid var(--line)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn:hover{transform:translateY(-1px)}
+  .stats{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.6rem;color:var(--accent);font-weight:900}
+  .stat small{color:var(--muted)}
+  @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* SECTIONS */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .eyebrow{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.08em}
+  h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:900;letter-spacing:-.02em;margin:6px 0 10px}
+  .sub{color:var(--muted);margin-bottom:32px;max-width:680px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:860px){.g3{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .card h3{font-size:1.08rem;margin-bottom:8px}
+  .card p,.card li{color:var(--muted);font-size:.95rem}
+  .card ul{padding-left:18px;margin-top:6px}
+  .icon{width:42px;height:42px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px}
+  .tag{display:inline-block;font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin:4px 4px 0 0;font-weight:500}
+
+  /* PHILOSOPHY QUOTE */
+  .quote{font-size:1.25rem;font-weight:700;border-left:4px solid var(--accent);padding:6px 0 6px 18px;margin-bottom:28px}
+
+  /* CURRICULUM */
+  .course{display:grid;grid-template-columns:90px 1fr;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .course:last-child{border-bottom:none}
+  .course .no{font-weight:900;color:var(--accent);font-size:.95rem}
+  .course h3{font-size:1.05rem}
+  .course p{color:var(--muted);font-size:.93rem}
+  @media (max-width:560px){.course{grid-template-columns:1fr;gap:4px}}
+
+  /* SKILL BARS */
+  .skill{margin-bottom:16px}
+  .skill .row{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:6px}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:99px}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding-left:24px}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl{position:relative;margin-bottom:26px}
+  .tl::before{content:"";position:absolute;left:-23px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+  .tl time{font-size:.82rem;color:var(--accent);font-weight:700}
+  .tl h3{font-size:1rem}
+  .tl p{color:var(--muted);font-size:.92rem}
+
+  /* CONTACT */
+  .contact{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-radius:24px;padding:44px 32px;text-align:center}
+  .contact h2{color:#fff}
+  .contact p{opacity:.9}
+  .contact .cta{justify-content:center}
+  .contact .btn{background:#fff;color:#1b1f2a;border-color:#fff}
+  footer{padding:30px 0 48px;text-align:center;color:var(--muted);font-size:.85rem}
+  .note{font-size:.82rem;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">허준영<span>.</span>AI</a>
+    <div class="menu">
+      <a href="#about">소개</a>
+      <a href="#why">강점</a>
+      <a href="#curriculum">커리큘럼</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#prep">준비 이력</a>
+      <a href="#contact">연락처</a>
+    </div>
+    <button id="themeBtn" type="button" aria-label="테마 전환">🌓 테마</button>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <span class="badge">AI 리터러시 · 생성형 AI 활용 강사</span>
+    <h1>AI를 <em>잘 쓰는 법</em>보다<br><em>바르게 쓰는 법</em>을 가르칩니다</h1>
+    <p class="lead">
+      안녕하세요, 신입 강사 <strong>허준영</strong>입니다.
+      강의 경력은 이제 시작이지만, 누구보다 최근에 AI를 처음 배우고 실무에 적용해 본
+      <strong>“학습자의 눈”</strong>을 가지고 있습니다. 막히는 지점을 알기에, 쉽게 설명할 수 있습니다.
+    </p>
+    <div class="cta">
+      <a href="#curriculum" class="btn primary">강의 커리큘럼 보기</a>
+      <a href="#contact" class="btn">강의 문의하기</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6회차</b><small>자체 개발 강의안</small></div>
+      <div class="stat"><b>3회</b><small>시범·모의 강의 진행</small></div>
+      <div class="stat"><b>10+</b><small>활용 중인 AI 도구</small></div>
+      <div class="stat"><b>500+</b><small>실무 AI 활용 시간</small></div>
+    </div>
+    <p class="note">※ 수치와 내용은 본인 실제 이력에 맞게 수정하세요.</p>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">ABOUT · 강의 철학</p>
+    <h2>도구보다 판단력을 남기는 강의</h2>
+    <p class="quote">“AI는 답을 주지만, 질문과 검증은 사람의 몫입니다.”</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon">🧭</div>
+        <h3>올바른 활용</h3>
+        <p>무엇을 AI에게 맡기고, 무엇을 사람이 해야 하는지 구분하는 기준을 세웁니다.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔍</div>
+        <h3>비판적 검증</h3>
+        <p>환각(Hallucination), 편향, 출처 확인 등 AI 결과물을 검증하는 습관을 기릅니다.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>윤리와 책임</h3>
+        <p>개인정보·저작권·표절 이슈를 사례 중심으로 다루어 안전한 사용을 안내합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section id="why">
+  <div class="wrap">
+    <p class="eyebrow">WHY ME · 신입 강사의 강점</p>
+    <h2>경력은 짧아도, 준비는 깊게</h2>
+    <p class="sub">강의 경력이 없다는 점을 숨기지 않습니다. 대신 신입이기에 가질 수 있는 강점을 분명히 보여드립니다.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>🎓 학습자 관점의 설명</h3>
+        <p>최근에 직접 시행착오를 겪으며 배웠기 때문에, 초보자가 어디서 막히는지 정확히 압니다. 전문 용어 대신 일상 언어로 설명합니다.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ 최신 도구에 대한 감각</h3>
+        <p>빠르게 변하는 AI 도구를 매일 사용하고 비교·기록합니다. 교안도 최신 기능과 변경 사항에 맞춰 지속적으로 업데이트합니다.</p>
+      </div>
+      <div class="card">
+        <h3>🛠️ 실습 중심 설계</h3>
+        <p>이론 30% · 실습 70% 구성. 수강생이 강의실을 나설 때 바로 쓸 수 있는 결과물(프롬프트 템플릿, 체크리스트)을 손에 쥐게 합니다.</p>
+      </div>
+      <div class="card">
+        <h3>📈 피드백으로 성장</h3>
+        <p>매 회차 설문과 피드백을 받아 강의를 개선합니다. 시범 강의 피드백을 반영해 교안을 3차례 수정했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section id="curriculum">
+  <div class="wrap">
+    <p class="eyebrow">CURRICULUM · 제안 강의안</p>
+    <h2>「AI, 바르게 쓰는 사람이 되기」 6회차 과정</h2>
+    <p class="sub">대상: AI 입문자, 직장인, 대학생, 교직원 · 회차당 2시간 · 대상과 시간에 맞춰 1회 특강 / 4회 / 6회 과정으로 조정 가능합니다.</p>
+    <div class="card">
+      <div class="course">
+        <div class="no">1회차</div>
+        <div>
+          <h3>생성형 AI, 제대로 이해하기</h3>
+          <p>AI의 작동 원리를 쉽게 이해하고, 할 수 있는 일과 할 수 없는 일을 구분합니다.</p>
+          <span class="tag">AI 리터러시</span><span class="tag">한계 이해</span>
+        </div>
+      </div>
+      <div class="course">
+        <div class="no">2회차</div>
+        <div>
+          <h3>좋은 질문이 좋은 답을 만든다: 프롬프트 기초</h3>
+          <p>역할·맥락·형식·제약을 담은 프롬프트 구조를 익히고, 나만의 템플릿을 만듭니다.</p>
+          <span class="tag">프롬프트</span><span class="tag">실습</span>
+        </div>
+      </div>
+      <div class="course">
+        <div class="no">3회차</div>
+        <div>
+          <h3>AI 답변, 믿어도 될까? 검증과 팩트체크</h3>
+          <p>환각 사례를 직접 찾아보고, 출처 확인·교차 검증 방법을 연습합니다.</p>
+          <span class="tag">비판적 사고</span><span class="tag">팩트체크</span>
+        </div>
+      </div>
+      <div class="course">
+        <div class="no">4회차</div>
+        <div>
+          <h3>업무·학습에 AI 적용하기</h3>
+          <p>문서 요약, 보고서 초안, 데이터 정리, 학습 계획 등 실제 과제에 AI를 적용합니다.</p>
+          <span class="tag">업무 자동화</span><span class="tag">생산성</span>
+        </div>
+      </div>
+      <div class="course">
+        <div class="no">5회차</div>
+        <div>
+          <h3>AI 윤리: 개인정보·저작권·표절</h3>
+          <p>입력하면 안 되는 정보, 결과물의 저작권과 출처 표기, 학습·업무 윤리를 사례로 토론합니다.</p>
+          <span class="tag">윤리</span><span class="tag">보안</span>
+        </div>
+      </div>
+      <div class="course">
+        <div class="no">6회차</div>
+        <div>
+          <h3>나만의 AI 활용 가이드 만들기 (프로젝트 발표)</h3>
+          <p>각자의 업무·학습 상황에 맞는 AI 활용 원칙과 워크플로를 만들어 발표하고 서로 피드백합니다.</p>
+          <span class="tag">프로젝트</span><span class="tag">발표</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow">SKILLS · 역량</p>
+    <h2>활용 도구와 역량</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>AI 도구 활용</h3>
+        <div class="skill"><div class="row"><span>대화형 AI (Claude, ChatGPT, Gemini)</span><span>상</span></div><div class="bar"><i style="width:90%"></i></div></div>
+        <div class="skill"><div class="row"><span>프롬프트 설계</span><span>상</span></div><div class="bar"><i style="width:85%"></i></div></div>
+        <div class="skill"><div class="row"><span>이미지·발표자료 생성 AI</span><span>중상</span></div><div class="bar"><i style="width:72%"></i></div></div>
+        <div class="skill"><div class="row"><span>업무 자동화 (노코드 툴)</span><span>중</span></div><div class="bar"><i style="width:60%"></i></div></div>
+      </div>
+      <div class="card">
+        <h3>교육 역량</h3>
+        <div class="skill"><div class="row"><span>교안·실습자료 제작</span><span>상</span></div><div class="bar"><i style="width:85%"></i></div></div>
+        <div class="skill"><div class="row"><span>쉬운 설명·스토리텔링</span><span>상</span></div><div class="bar"><i style="width:82%"></i></div></div>
+        <div class="skill"><div class="row"><span>퍼실리테이션·질의응답</span><span>중</span></div><div class="bar"><i style="width:62%"></i></div></div>
+        <div class="skill"><div class="row"><span>강의 평가·피드백 분석</span><span>중</span></div><div class="bar"><i style="width:65%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">PROJECTS · AI 활용 사례</p>
+    <h2>직접 해보고, 가르칩니다</h2>
+    <p class="sub">강의에서 다룰 내용은 모두 직접 실행하고 결과를 검증한 사례입니다.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon">📝</div>
+        <h3>AI 활용 업무 매뉴얼</h3>
+        <p>반복 문서 작업을 AI로 효율화한 과정을 정리한 내부 매뉴얼. 작업 시간 약 40% 단축.</p>
+        <span class="tag">업무 효율</span><span class="tag">문서화</span>
+      </div>
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3>AI 결과물 검증 체크리스트</h3>
+        <p>환각·편향·출처 누락을 점검하는 10문항 체크리스트. 강의 실습 자료로 활용.</p>
+        <span class="tag">팩트체크</span><span class="tag">교육자료</span>
+      </div>
+      <div class="card">
+        <div class="icon">💡</div>
+        <h3>상황별 프롬프트 템플릿북</h3>
+        <p>요약·기획·이메일·학습 등 20가지 상황별 프롬프트 템플릿과 좋은 예/나쁜 예 비교.</p>
+        <span class="tag">프롬프트</span><span class="tag">템플릿</span>
+      </div>
+    </div>
+    <p class="note">※ 각 카드에 실제 결과물 링크(노션, PDF, 블로그 등)를 연결하면 신뢰도가 높아집니다.</p>
+  </div>
+</section>
+
+<!-- PREP -->
+<section id="prep">
+  <div class="wrap">
+    <p class="eyebrow">PREPARATION · 준비 이력</p>
+    <h2>강사가 되기 위해 걸어온 길</h2>
+    <div class="grid g2">
+      <div class="timeline">
+        <div class="tl">
+          <time>2026.11</time>
+          <h3>시범 강의 「AI 검증 습관 만들기」</h3>
+          <p>스터디 구성원 15명 대상 90분 진행 · 만족도 4.6/5.0</p>
+        </div>
+        <div class="tl">
+          <time>2026.09</time>
+          <h3>6회차 강의안·실습 교재 개발</h3>
+          <p>강의 슬라이드, 실습 워크시트, 사후 평가 문항 제작</p>
+        </div>
+        <div class="tl">
+          <time>2026.06</time>
+          <h3>AI 활용 학습 스터디 운영</h3>
+          <p>주 1회 6개월간 운영 · 매주 활용 사례 발표 및 기록</p>
+        </div>
+        <div class="tl">
+          <time>2026.03</time>
+          <h3>업무에 생성형 AI 도입 시작</h3>
+          <p>문서 작성·자료 조사에 AI 적용, 시행착오를 기록하며 노하우 축적</p>
+        </div>
+        <div class="tl">
+          <time>학력</time>
+          <h3>P대학교 국제통상학부 졸업</h3>
+          <p>국제무역·글로벌 비즈니스 전공 · 데이터와 정보를 분석하고 전달하는 역량을 키움</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📜 자격 및 교육 이수</h3>
+        <ul>
+          <li>[생성형 AI 활용 관련 자격증명] (발급기관, 연도)</li>
+          <li>[강사 양성 과정 / 교수법 과정] 수료</li>
+          <li>[온라인 AI 강좌명] 수료 (플랫폼명)</li>
+          <li>[개인정보보호 / 정보윤리 교육] 이수</li>
+        </ul>
+        <h3 style="margin-top:20px">🎯 앞으로의 목표</h3>
+        <ul>
+          <li>1년 내 정규 강의 10회 이상 진행</li>
+          <li>대상별(학생·직장인·시니어) 맞춤 강의안 확장</li>
+          <li>수강생 피드백 기반 교안 분기별 업데이트</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>함께 AI 리터러시를 키워갈 기회를 기다립니다</h2>
+      <p>특강 · 정규 과정 · 사내 교육 · 시범 강의 문의 모두 환영합니다.</p>
+      <div class="cta">
+        <a href="mailto:yeong6670@gmail.com" class="btn">✉️ 이메일 보내기</a>
+        <a href="https://blog.example.com" class="btn" target="_blank" rel="noopener">📚 블로그 / 노션</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 허준영. AI를 바르게 쓰는 사람들을 위하여.
+</footer>
+
+<script>
+  (function(){
+    var root = document.documentElement, btn = document.getElementById('themeBtn');
+    try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+    btn.addEventListener('click', function(){
+      var cur = root.getAttribute('data-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>
